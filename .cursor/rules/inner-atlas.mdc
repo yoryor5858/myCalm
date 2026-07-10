@@ -1,0 +1,14 @@
+---
+description: Inner Atlas Project Rules
+alwaysApply: true
+---
+
+Always read
+
+docs/MASTER_PROMPT.md
+
+before writing code.
+
+This document has the highest priority.
+
+Never ignore it.

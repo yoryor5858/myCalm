@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1210">
+  <meta name="description" content="Inner Atlas — 조용한 다른 장소로 잠시 떠나는 디지털 리트릿">
+  <title>Inner Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">본문으로 건너뛰기</a>
+  <div id="app">
+    <!-- 1. Splash -->
+    <section id="screen-start" class="screen is-active" aria-label="시작">
+      <div class="world" data-atmosphere="threshold" aria-hidden="true">
+        <div class="world__base"></div>
+        <div class="world__veil"></div>
+        <div class="world__glow"></div>
+        <div class="world__dust"></div>
+      </div>
+      <div class="screen-content screen-content--center">
+        <p class="brand-mark">Inner Atlas</p>
+        <h1 class="brand">다른 곳으로</h1>
+        <p class="tagline">문을 열면, 세계가 기다립니다</p>
+        <button type="button" class="btn btn--glass" data-go="home">들어가기</button>
+      </div>
+    </section>
+
+    <!-- 2. Home -->
+    <section id="screen-home" class="screen" aria-label="홈" hidden>
+      <div id="home-world" class="world" data-atmosphere="forest" aria-hidden="true">
+        <div class="world__base"></div>
+        <div class="world__veil"></div>
+        <div class="world__glow"></div>
+        <div class="world__particles"></div>
+        <div class="world__dust"></div>
+      </div>
+      <div class="screen-content screen-content--home">
+        <header class="home-hero">
+          <p class="eyebrow">Inner Atlas</p>
+          <h2 class="screen-title">오늘 어떤 공간이<br>필요하세요?</h2>
+        </header>
+
+        <div class="glass-panel">
+          <form id="need-search" class="need-search" role="search">
+            <label class="sr-only" for="need-input">필요한 공간 검색</label>
+            <input
+              id="need-input"
+              class="need-input"
+              type="search"
+              name="need"
+              placeholder="예: 잠이 안 와요"
+              autocomplete="off"
+            >
+          </form>
+
+          <div id="mood-list" class="mood-list" role="list"></div>
+
+          <div class="need-row" aria-label="빠른 안내">
+            <button type="button" class="need-chip" data-need="rain-eaves">잠이 안 와요</button>
+            <button type="button" class="need-chip" data-need="cabin-fire">숨이 막혀요</button>
+            <button type="button" class="need-chip" data-need="misty-forest">조용한 곳이 필요해요</button>
+          </div>
+        </div>
+
+        <nav class="screen-nav screen-nav--row">
+          <button type="button" class="btn btn--ghost" data-go="map">나의 지도</button>
+          <button type="button" class="btn btn--ghost" data-go="profile">기억</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. Recommendation -->
+    <section id="screen-recommend" class="screen" aria-label="장소 추천" hidden>
+      <div id="recommend-world" class="world" aria-hidden="true">
+        <div class="world__base"></div>
+        <div class="world__veil"></div>
+        <div class="world__glow"></div>
+        <div class="world__particles"></div>
+        <div class="world__dust"></div>
+      </div>
+      <div class="screen-content screen-content--center">
+        <div class="invite-card" id="invite-card">
+          <p class="eyebrow">이곳이 기다려 왔습니다</p>
+          <h2 id="recommend-name" class="place-name"></h2>
+          <p id="recommend-line" class="place-line"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--glass" data-go="scene">들어가기</button>
+            <button type="button" class="btn btn--ghost" data-go="home">다시 고르기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Scene -->
+    <section id="screen-scene" class="screen" aria-label="장면 체험" hidden>
+      <div id="scene-world" class="world world--scene" aria-hidden="true">
+        <div class="world__base"></div>
+        <div class="world__veil"></div>
+        <div class="world__glow"></div>
+        <div class="world__particles"></div>
+        <div class="world__mist"></div>
+        <div class="world__dust"></div>
+        <div class="world__breath"></div>
+      </div>
+      <div class="screen-content screen-content--scene">
+        <div class="scene-hud" id="scene-hud">
+          <p class="eyebrow" id="scene-mood"></p>
+          <h2 id="scene-name" class="place-name place-name--scene"></h2>
+          <p id="scene-line" class="place-line"></p>
+          <div class="btn-row btn-row--scene">
+            <button type="button" class="btn btn--ghost" id="sound-toggle" aria-pressed="false">소리 끄기</button>
+            <button type="button" class="btn btn--ghost" data-go="home">나가기</button>
+            <button type="button" class="btn btn--ghost" data-go="map">지도 보기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. World Map -->
+    <section id="screen-map" class="screen" aria-label="탐험 지도" hidden>
+      <div class="world" data-atmosphere="map" aria-hidden="true">
+        <div class="world__base"></div>
+        <div class="world__veil"></div>
+        <div class="world__dust"></div>
+      </div>
+      <div class="screen-content screen-content--map">
+        <header class="screen-header">
+          <p class="eyebrow">World</p>
+          <h2 id="map-title" class="screen-title">아직 어두운 세계</h2>
+          <p id="map-hint" class="map-hint">방문한 곳만 천천히 밝아집니다</p>
+        </header>
+        <div id="atlas-map" class="atlas-map" role="group" aria-label="가상 탐험 지도">
+          <div class="atlas-fog" aria-hidden="true"></div>
+        </div>
+        <nav class="screen-nav screen-nav--row">
+          <button type="button" class="btn btn--ghost" data-go="home">돌아가기</button>
+          <button type="button" class="btn btn--ghost" data-go="profile">기억</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 6. Profile / Memories -->
+    <section id="screen-profile" class="screen" aria-label="기억" hidden>
+      <div class="world" data-atmosphere="map" aria-hidden="true">
+        <div class="world__base"></div>
+        <div class="world__veil"></div>
+        <div class="world__dust"></div>
+      </div>
+      <div class="screen-content screen-content--profile">
+        <header class="screen-header">
+          <p class="eyebrow">Memory</p>
+          <h2 class="screen-title">남겨둔 장소</h2>
+          <p id="profile-summary" class="map-hint">아직 방문한 곳이 없습니다</p>
+        </header>
+        <div id="memory-list" class="memory-list" aria-live="polite"></div>
+        <nav class="screen-nav screen-nav--row">
+          <button type="button" class="btn btn--ghost" data-go="map">지도 보기</button>
+          <button type="button" class="btn btn--ghost" data-go="home">홈으로</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+
+  <script src="ambient.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
